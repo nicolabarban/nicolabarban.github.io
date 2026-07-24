@@ -9,13 +9,17 @@ header:
   caption: "Photo credit: [**Nicola Barban**](http://nicolabarban.com/photography)"
 ---
 
-## Current courses at the University of Bologna:
+## Current courses at the University of Bologna (2026/2027):
 
-* **[Big Data in Social Sciences](https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2025/96342)** (8 CFU). Laurea in Economics, Politics and Social Sciences. University of Bologna.
+* **[Big Data in Social Sciences](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2026/468860)** (8 CFU). Laurea in Economics, Politics and Social Sciences. University of Bologna.
 
-* **[Sociogenomics](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2025/95740)** (10 CFU). Laurea Magistrale in Statistical Sciences. University of Bologna.
+* **[Population Data Science](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2026/557996)** (10 CFU). Laurea Magistrale in Statistical Sciences. University of Bologna.
 
 ## Past courses at the University of Bologna:
+
+### 2025/2026
+* **[Big Data in Social Sciences](https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2025/96342)** (8 CFU). Laurea in Economics, Politics and Social Sciences.
+* **[Sociogenomics](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2025/95740)** (10 CFU). Laurea Magistrale in Statistical Sciences.
 
 ### 2022/2023
 * [**Sociogenomics**](https://www.unibo.it/it/didattica/insegnamenti/insegnamento/2022/466942) — [course material](http://nicolabarban.com/sociogenomics2023/)
