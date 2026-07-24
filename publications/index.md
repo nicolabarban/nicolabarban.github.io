@@ -28,6 +28,8 @@ header:
 
 ## Peer-reviewed articles:
 
+* M. Talens and **N. Barban** (forthcoming) "Integrating Social, Lifestyle, and Genetic Profiles to Predict Epigenetic Age Acceleration in Older Adults" **npj Aging** *(forthcoming)*
+
 * R. Omenti, M. Alexander and **N. Barban** (in press) "Bayesian Indirect Estimation of Historical Fertility in Europe and US using Online Genealogical Data" **Sociological Methods and Research** *(in press)*
 
 * S. Köksal, **N. Barban**, E. De Cao and M. Francesconi (in press) "A Research Note on Education, Teenage Births and The Role of Genetic Propensities" **Demography** *(in press)*
