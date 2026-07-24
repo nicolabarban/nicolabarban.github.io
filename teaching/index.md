@@ -18,8 +18,8 @@ header:
 ## Past courses at the University of Bologna:
 
 ### 2025/2026
-* **[Big Data in Social Sciences](https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2025/96342)** (8 CFU). Laurea in Economics, Politics and Social Sciences.
-* **[Sociogenomics](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2025/95740)** (10 CFU). Laurea Magistrale in Statistical Sciences.
+* **[Big Data in Social Sciences](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2025/468860)** (8 CFU). Laurea in Economics, Politics and Social Sciences.
+* **[Sociogenomics](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2025/533893)** (10 CFU). Laurea Magistrale in Statistical Sciences.
 
 ### 2024/2025
 * **[Big Data in Social Sciences](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2024/468860)** (8 CFU). Laurea in Economics, Politics and Social Sciences.
