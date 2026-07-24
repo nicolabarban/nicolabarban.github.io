@@ -28,6 +28,8 @@ header:
 
 ## Peer-reviewed articles:
 
+* R.J. Hofmeister, D. Marnetto, T. Cavinato, L. Knüsel, G. Modenini, E. Pennarun, **N. Barban**, R. Mägi, T. Schoeler, L. Pagani and Z. Kutalik (forthcoming) [Parental haplotypes reconstruction in up to 440,209 individuals reveals recent assortative mating dynamics](https://doi.org/10.1101/2025.09.24.678243) **Nature Human Behaviour** *(forthcoming)*
+
 * M. Talens and **N. Barban** (forthcoming) "Integrating Social, Lifestyle, and Genetic Profiles to Predict Epigenetic Age Acceleration in Older Adults" **npj Aging** *(forthcoming)*
 
 * R. Omenti, M. Alexander and **N. Barban** (in press) "Bayesian Indirect Estimation of Historical Fertility in Europe and US using Online Genealogical Data" **Sociological Methods and Research** *(in press)*
