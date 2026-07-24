@@ -21,6 +21,14 @@ header:
 * **[Big Data in Social Sciences](https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2025/96342)** (8 CFU). Laurea in Economics, Politics and Social Sciences.
 * **[Sociogenomics](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2025/95740)** (10 CFU). Laurea Magistrale in Statistical Sciences.
 
+### 2024/2025
+* **[Big Data in Social Sciences](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2024/468860)** (8 CFU). Laurea in Economics, Politics and Social Sciences.
+* **[Sociogenomics](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2024/466942)** (10 CFU). Laurea Magistrale in Statistical Sciences.
+
+### 2023/2024
+* **[Big Data in Social Sciences](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2023/468860)** (8 CFU). Laurea in Economics, Politics and Social Sciences.
+* **[Sociogenomics](https://www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/course-unit-catalogue/course-unit/2023/466942)** (10 CFU). Laurea Magistrale in Statistical Sciences.
+
 ### 2022/2023
 * [**Sociogenomics**](https://www.unibo.it/it/didattica/insegnamenti/insegnamento/2022/466942) — [course material](http://nicolabarban.com/sociogenomics2023/)
 
