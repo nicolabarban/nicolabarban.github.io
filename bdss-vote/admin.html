@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BDSS Contest · Control room</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<main>
+  <h1 class="logo">Control room</h1><p class="sub" id="subtitle"></p>
+  <section id="login" class="card"><label for="pin">Admin PIN</label><input id="pin" type="password" autocomplete="off">
+    <button class="big" id="enter">Enter</button><div id="m-login"></div></section>
+
+  <div id="panel" class="hide">
+    <div class="card"><b>1 · Groups</b>
+      <p class="muted">One per line: <code>Group 7 | Project title | Name, Name, Name</code>. Flags are assigned automatically. Saving resets check-ins.</p>
+      <label for="groups1">Day 1 (14 Dec)</label><textarea id="groups1" placeholder="Group 1 | Project title | Name, Name, Name"></textarea>
+      <label for="groups2">Day 2 (15 Dec)</label><textarea id="groups2" placeholder="Group 12 | Project title | Name, Name, Name"></textarea>
+      <label for="room">Room code (shown on the big screen, students must type it)</label><input id="roomcode" placeholder="e.g. DOUZE">
+      <div class="row"><button id="save">Save groups</button></div><div id="m-setup"></div></div>
+
+    <div class="card"><b>2 · Day and phase</b>
+      <div class="row" id="days"></div>
+      <div class="row" id="phases"></div><div id="m-phase"></div></div>
+
+    <div class="card"><b>3 · Live numbers</b><div id="live" class="muted">…</div></div>
+
+    <div class="card"><b>4 · Jury vote (yours)</b>
+      <p class="muted">Give every project a score from 1 to 10. Each day is saved when all its projects are scored. Hidden from students until the reveal.</p>
+      <div id="jury"></div><div class="row"><button id="savejury" disabled>Save jury points</button></div><div id="m-jury"></div></div>
+
+    <div class="card"><b>5 · Show time</b>
+      <div class="row"><a class="btn" href="reveal.html?day=1" target="_blank">Big screen · Day 1</a>
+      <a class="btn" href="reveal.html?day=2" target="_blank">Big screen · Day 2</a>
+      <a class="btn" href="reveal.html?day=all" target="_blank">Grand final · both days</a>
+      <a class="btn" href="index.html" target="_blank" style="background:transparent;color:#fff;border:1px solid var(--line);box-shadow:none">Student page</a></div></div>
+
+    <div class="card hide" id="demobox"><b>🎬 Demo</b>
+      <p class="muted">Fills 8 fake groups, 32 voters and a jury, then switches to Reveal. Demo mode only.</p>
+      <div class="row"><button id="seed">Load demo data</button></div></div>
+
+    <div class="card"><b>Danger zone</b>
+      <div class="row"><button class="ghost" id="rvotes">Clear votes (keep check-ins)</button><button class="ghost" id="rall">Clear votes + check-ins</button></div><div id="m-reset"></div></div>
+  </div>
+</main>
+<script src="assets/core.js"></script><script src="assets/config.js"></script><script src="assets/common.js"></script>
+<script src="assets/admin.js"></script>
+</body></html>
