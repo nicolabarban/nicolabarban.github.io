@@ -42,11 +42,20 @@ function respond_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
+const READ_ONLY = ["state", "a_login", "a_results"];
+
 function doPost(e) {
+  let req;
+  try { req = JSON.parse(e.postData.contents); }
+  catch (err) { return respond_({ ok: false, error: "Bad request." }); }
+  // Reads never change the db: serve them without the lock so polling cannot starve votes.
+  if (READ_ONLY.includes(req.action)) {
+    try { return respond_(run(loadDb_(), req.action, req, Date.now()).response); }
+    catch (err) { console.error(err); return respond_({ ok: false, error: "Server busy, please retry." }); }
+  }
   const lock = LockService.getScriptLock();
-  lock.waitLock(25000);
+  if (!lock.tryLock(20000)) return respond_({ ok: false, error: "Server busy, please tap again." });
   try {
-    const req = JSON.parse(e.postData.contents);
     const prev = loadDb_();
     const out = run(prev, req.action, req, Date.now());
     if (out.db !== prev) saveDb_(prev, out.db);

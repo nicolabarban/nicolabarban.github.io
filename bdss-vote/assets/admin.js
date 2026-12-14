@@ -59,7 +59,7 @@ async function login() {
     await call("a_login");
     sessionStorage.setItem(PIN_KEY, adm.pin);
     $("#login").classList.add("hide"); $("#panel").classList.remove("hide");
-    await refresh(); adm.timer = setInterval(refresh, 4000);
+    await refresh(); adm.timer = setInterval(refresh, 8000);
   } catch (e) { say("#m-login", e.message); sessionStorage.removeItem(PIN_KEY); }
 }
 

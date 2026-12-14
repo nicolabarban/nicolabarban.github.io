@@ -92,4 +92,4 @@ $("#title").textContent = window.BDSS.TITLE;
 $("#subtitle").textContent = window.BDSS.SUBTITLE + (isDemo() ? " · DEMO MODE" : "");
 sparkles();
 refresh();
-setInterval(refresh, 3000);
+(function poll() { setTimeout(async () => { if (!document.hidden) await refresh(); poll(); }, 12000 + Math.random() * 6000); })();
