@@ -8,15 +8,22 @@ const rankToPoints = (ids) => ids.slice(0, POINTS.length).map((id, i) => ({ grou
 const televoteRanking = (groups) =>
   [...groups].sort((a, b) => b.tele - a.tele).map((g) => g.id);
 
-function dayPoints(d, groups) {
-  const k = slotsFor(groups.length).length;
-  const tele = new Map(rankToPoints(televoteRanking(groups)).slice(0, k).map((s) => [s.group, s.points]));
-  return groups.map((g, order) => ({ kind: "final", group: g.id, order, points: (d.jury[g.id] || 0) + (tele.get(g.id) || 0) }));
+/* Grand final: one ranking of every project from both days. Days differ in turnout and in the
+   number of projects, so each project is scored against the average of its own day:
+   index = points received / (points given that day / projects that day); 1.0 = day average.
+   The Eurovision scale (12, 10, 8 ... 1) then goes to the top 10 overall, plus jury points. */
+function perVoter(d, g) {
+  const sameDay = d.groups.filter((x) => x.day === g.day);
+  const given = sameDay.reduce((sum, x) => sum + x.tele, 0);
+  return given ? g.tele / (given / sameDay.length) : 0;
 }
 
 function buildFinalSteps(d) {
-  const all = [1, 2].flatMap((day) => dayPoints(d, d.groups.filter((g) => g.day === day)));
-  const sorted = [...all].sort((a, b) => a.points - b.points || b.order - a.order);
+  const ranked = d.groups.map((g, order) => ({ g, order, avg: perVoter(d, g) }))
+    .sort((a, b) => b.avg - a.avg || b.g.tele - a.g.tele || a.order - b.order);
+  const all = ranked.map(({ g, order, avg }, rank) => ({
+    kind: "final", group: g.id, order, avg, points: (POINTS[rank] || 0) + (d.jury[g.id] || 0) }));
+  const sorted = [...all].sort((a, b) => a.points - b.points || b.avg - a.avg || b.order - a.order);
   return [{ kind: "intro" }, { kind: "finalIntro" }, ...sorted, { kind: "winner" }];
 }
 
@@ -81,7 +88,7 @@ function announceHtml(s) {
   switch (s.kind) {
     case "intro": return `<div class="kick">Welcome to the</div><div class="big12" style="font-size:80px">${esc(window.BDSS.TITLE)}</div>
       <p class="muted" style="font-size:20px">${rv.mode === "all" ? rv.data.voters + " votes over two days" : (rv.data.votersByDay[rv.mode] || 0) + " voters"} · ${rv.groups.length} projects · one winner</p>${joinBlock()}`;
-    case "finalIntro": return `<div class="kick">Grand final</div><div class="who pop">🏁 Both days, combined</div><p class="muted" style="font-size:20px">Jury score + televote points from day 1 and day 2…</p>`;
+    case "finalIntro": return `<div class="kick">Grand final</div><div class="who pop">🏁 Both days, combined</div><p class="muted" style="font-size:20px">One ranking for all projects: points compared with each day's average, then 12, 10, 8 … 1 to the top ten</p>`;
     case "final": return pts("🏁 Combined score");
     case "juryIntro": return `<div class="kick">First</div><div class="who pop">🎩 The jury has spoken</div><p class="muted" style="font-size:20px">Every project gets a score from 1 to 10…</p>`;
     case "teleIntro": return `<div class="kick">And now</div><div class="who pop">📱 The televote</div><p class="muted" style="font-size:20px">${rv.mode === "all" ? rv.data.voters : (rv.data.votersByDay[rv.mode] || 0)} of you voted. Here are your points…</p>`;
