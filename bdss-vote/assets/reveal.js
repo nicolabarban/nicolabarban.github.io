@@ -3,15 +3,9 @@ const rv = { data: null, groups: [], mode: "1", steps: [], i: 0 };
 const byId = (id) => rv.data.groups.find((g) => g.id === id);
 
 /* ---- pure scoring ---- */
-const rankToPoints = (ids) => ids.slice(0, POINTS.length).map((id, i) => ({ group: id, points: POINTS[i] }));
-
-const televoteRanking = (groups) =>
-  [...groups].sort((a, b) => b.tele - a.tele).map((g) => g.id);
-
+/* Raw totals: every group gets the sum of the 5-4-3 points students gave it (plus jury, if any). */
 function dayPoints(d, groups) {
-  const k = slotsFor(groups.length).length;
-  const tele = new Map(rankToPoints(televoteRanking(groups)).slice(0, k).map((s) => [s.group, s.points]));
-  return groups.map((g, order) => ({ kind: "final", group: g.id, order, points: (d.jury[g.id] || 0) + (tele.get(g.id) || 0) }));
+  return groups.map((g, order) => ({ kind: "final", group: g.id, order, points: (d.jury[g.id] || 0) + g.tele }));
 }
 
 function buildFinalSteps(d) {
@@ -21,13 +15,13 @@ function buildFinalSteps(d) {
 }
 
 function buildSteps(d, groups) {
-  const k = slotsFor(groups.length).length;
   const juryOk = groups.every((g) => Number.isInteger(d.jury[g.id]));
   const jury = juryOk
     ? groups.map((g, order) => ({ kind: "jury", group: g.id, points: d.jury[g.id], order }))
         .sort((a, b) => a.points - b.points || a.order - b.order)
     : [];
-  const tele = rankToPoints(televoteRanking(groups)).slice(0, k).reverse().map((s) => ({ kind: "tele", ...s }));
+  const tele = groups.map((g, order) => ({ kind: "tele", group: g.id, points: g.tele, order }))
+    .sort((a, b) => a.points - b.points || b.order - a.order);
   return [
     { kind: "intro" },
     ...(jury.length ? [{ kind: "juryIntro" }, ...jury] : []),
@@ -84,9 +78,9 @@ function announceHtml(s) {
     case "finalIntro": return `<div class="kick">Grand final</div><div class="who pop">🏁 Both days, combined</div><p class="muted" style="font-size:20px">Jury score + televote points from day 1 and day 2…</p>`;
     case "final": return pts("🏁 Combined score");
     case "juryIntro": return `<div class="kick">First</div><div class="who pop">🎩 The jury has spoken</div><p class="muted" style="font-size:20px">Every project gets a score from 1 to 10…</p>`;
-    case "teleIntro": return `<div class="kick">And now</div><div class="who pop">📱 The televote</div><p class="muted" style="font-size:20px">${rv.data.voters} of you voted. Here are your points…</p>`;
+    case "teleIntro": return `<div class="kick">And now</div><div class="who pop">📱 The televote</div><p class="muted" style="font-size:20px">${rv.mode === "all" ? rv.data.voters : (rv.data.votersByDay[rv.mode] || 0)} of you voted. Here are the total points…</p>`;
     case "jury": return pts(`🎩 Jury gives`);
-    case "tele": return pts(`📱 Televote gives`);
+    case "tele": return pts(`📱 Students gave`);
     default: return "";
   }
 }
