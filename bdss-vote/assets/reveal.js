@@ -47,7 +47,7 @@ function mountBoard() {
   $("#board").style.height = `${rv.groups.length * (h + ROW_GAP)}px`;
   $("#board").style.setProperty("--h", `${h}px`);
   $("#board").innerHTML = rv.groups.map((g) =>
-    `<div class="lrow" id="r-${g.id}"><span class="rk"></span><span class="fl">${g.flag}</span><span class="nm">${esc(g.name)}</span><span class="sc">0</span></div>`).join("");
+    `<div class="lrow" id="r-${g.id}"><span class="rk"></span><span class="fl">${g.flag}</span><span class="nm">${esc(g.name)}${g.members ? `: <span class="mb">${esc(g.members)}</span>` : ""}</span><span class="sc">0</span></div>`).join("");
 }
 
 function paintBoard(table, hotId) {

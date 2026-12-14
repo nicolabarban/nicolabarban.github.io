@@ -44,6 +44,7 @@ body.reveal main{max-width:1280px;padding:18px 28px}
 .lrow{position:absolute;left:0;right:0;height:var(--h);display:flex;align-items:center;gap:12px;padding:0 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:top .9s cubic-bezier(.3,1.3,.5,1),background .4s,border-color .4s}
 .lrow.hot{background:#ffd24a30;border-color:var(--gold)}
 .lrow .rk{width:26px;color:#c9b8ff;font-weight:800}.lrow .fl{font-size:28px}.lrow .nm{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .nm .mb{font-weight:400;opacity:.8}
 .lrow .sc{font-weight:800;font-size:26px;color:var(--gold);min-width:48px;text-align:right}
 .announce{text-align:center;padding:30px 10px;min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .announce .kick{color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;font-size:18px}
